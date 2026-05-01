@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Nuevo' if modo == 'crear' else 'Editar' }} Producto · Inventario MVC{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+  <div>
+    <h1 class="text-4xl font-bold tracking-tight">
+      {{ 'Nuevo Producto' if modo == 'crear' else 'Editar Producto' }}
+    </h1>
+    <p class="text-base-content/60 mt-1">
+      {% if modo == 'crear' %}
+        Completa la información para registrar un nuevo producto.
+      {% else %}
+        Actualiza la información del producto.
+      {% endif %}
+    </p>
+  </div>
+  <a href="{{ url_for('productos.listar') }}" class="btn btn-ghost gap-1">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+    Volver
+  </a>
+</div>
+
+<div class="card bg-base-100 shadow-sm border border-base-300 max-w-3xl mx-auto">
+  <div class="card-body p-8">
+    <form method="POST"
+          action="{{ url_for('productos.crear') if modo == 'crear' else url_for('productos.editar', id=id) }}"
+          class="space-y-5">
+
+      <div class="form-control">
+        <label class="label" for="nombre">
+          <span class="label-text font-semibold">Nombre del producto <span class="text-error">*</span></span>
+        </label>
+        <input type="text" id="nombre" name="nombre" required maxlength="100"
+               placeholder="Ej. Laptop HP Pavilion"
+               class="input input-bordered focus:input-primary"
+               value="{{ producto.nombre if producto else '' }}">
+      </div>
+
+      <div class="form-control">
+        <label class="label" for="descripcion">
+          <span class="label-text font-semibold">Descripción</span>
+        </label>
+        <textarea id="descripcion" name="descripcion" rows="4"
+                  class="textarea textarea-bordered focus:textarea-primary"
+                  placeholder="Detalles del producto, especificaciones, etc.">{{ producto.descripcion if producto else '' }}</textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control">
+          <label class="label" for="precio">
+            <span class="label-text font-semibold">Precio (S/) <span class="text-error">*</span></span>
+          </label>
+          <input type="number" id="precio" name="precio" required min="0" step="0.01"
+                 class="input input-bordered focus:input-primary"
+                 placeholder="0.00"
+                 value="{{ producto.precio if producto else '' }}">
+        </div>
+
+        <div class="form-control">
+          <label class="label" for="stock">
+            <span class="label-text font-semibold">Stock <span class="text-error">*</span></span>
+          </label>
+          <input type="number" id="stock" name="stock" required min="0" step="1"
+                 class="input input-bordered focus:input-primary"
+                 placeholder="0"
+                 value="{{ producto.stock if producto else '' }}">
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-5 border-t border-base-300">
+        <a href="{{ url_for('productos.listar') }}" class="btn btn-ghost">Cancelar</a>
+        <button type="submit" class="btn btn-primary">
+          {{ 'Crear producto' if modo == 'crear' else 'Guardar cambios' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

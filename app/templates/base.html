@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es" data-theme="cupcake">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Inventario MVC{% endblock %}</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Aplica el tema guardado antes de renderizar (evita parpadeo)
+      (function () {
+        const saved = localStorage.getItem('theme');
+        if (saved) {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      })();
+    </script>
+
+    <style>
+      body {
+        font-family: 'Inter', system-ui, sans-serif;
+      }
+      .text-gradient {
+        background: linear-gradient(135deg, #4506cb 0%, #7c3aed 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    </style>
+  </head>
+  <body class="bg-base-200 min-h-screen flex flex-col">
+    <div
+      class="navbar bg-base-100 border-b border-base-300 sticky top-0 z-50 shadow-sm"
+    >
+      <div class="container mx-auto max-w-7xl px-4">
+        <div class="flex-1">
+          <a
+            href="{{ url_for('productos.listar') }}"
+            class="flex items-center gap-2 text-xl font-bold hover:opacity-80 transition"
+          >
+            <span class="text-2xl">📦</span>
+            <span>
+              Inventario
+              <span class="text-gradient">MVC</span>
+            </span>
+          </a>
+        </div>
+        <div class="flex-none gap-1">
+          <a
+            href="{{ url_for('productos.listar') }}"
+            class="btn btn-ghost btn-sm"
+          >
+            Productos
+          </a>
+
+          <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1" title="Cambiar tema">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+              </svg>
+              <span class="hidden sm:inline">Tema</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </div>
+            <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-50 w-60 p-2 shadow-lg border border-base-300 mt-1 max-h-[70vh] overflow-y-auto flex-nowrap">
+              <li class="menu-title text-xs uppercase tracking-wider">☀️ Claros</li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="☀️  Light"      value="light" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🧁  Cupcake"    value="cupcake" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🐝  Bumblebee"  value="bumblebee" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="💚  Emerald"    value="emerald" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="💼  Corporate"  value="corporate" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="📺  Retro"      value="retro" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="💕  Valentine"  value="valentine" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌿  Garden"     value="garden" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌊  Aqua"       value="aqua" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🎵  Lofi"       value="lofi" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🎨  Pastel"     value="pastel" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🦄  Fantasy"    value="fantasy" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="📐  Wireframe"  value="wireframe" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🖨️  CMYK"       value="cmyk" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🍂  Autumn"     value="autumn" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="⚡  Acid"        value="acid" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🍋  Lemonade"   value="lemonade" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="❄️  Winter"     value="winter" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🏔️  Nord"        value="nord" /></li>
+
+              <li class="menu-title text-xs uppercase tracking-wider mt-2">🌙 Oscuros</li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌑  Dark"       value="dark" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌆  Synthwave"  value="synthwave" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🎃  Halloween"  value="halloween" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌲  Forest"     value="forest" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="⚫  Black"      value="black" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="✨  Luxury"     value="luxury" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🧛  Dracula"    value="dracula" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🏢  Business"   value="business" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌙  Night"      value="night" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="☕  Coffee"     value="coffee" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌫️  Dim"         value="dim" /></li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🌅  Sunset"     value="sunset" /></li>
+
+              <li class="menu-title text-xs uppercase tracking-wider mt-2">🎨 Especiales</li>
+              <li><input type="radio" name="theme-dropdown" class="theme-controller btn btn-sm btn-block btn-ghost justify-start" aria-label="🤖  Cyberpunk"  value="cyberpunk" /></li>
+            </ul>
+          </div>
+
+          <a
+            href="{{ url_for('productos.crear') }}"
+            class="btn btn-primary btn-sm gap-1"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            Nuevo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <main class="container mx-auto max-w-7xl px-4 py-8 flex-1 w-full">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="space-y-2 mb-6">
+        {% for category, message in messages %} {% set alert_class =
+        'alert-success' if category == 'success' else 'alert-error' if category
+        == 'danger' else 'alert-warning' if category == 'warning' else
+        'alert-info' %}
+        <div class="alert {{ alert_class }} shadow-sm">
+          <span>{{ message }}</span>
+          <button
+            onclick="this.parentElement.remove()"
+            class="btn btn-ghost btn-xs btn-circle"
+          >
+            ✕
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+
+    <footer
+      class="footer footer-center bg-base-100 text-base-content/60 p-4 border-t border-base-300 text-sm"
+    >
+      <p>
+        © 2026 Inventario MVC · Construido con
+        <span class="font-semibold">Flask</span>
+        +
+        <span class="font-semibold">MySQL</span>
+      </p>
+    </footer>
+
+    <script>
+      // Sincroniza el radio button con el tema actual y persiste cambios
+      document.addEventListener('DOMContentLoaded', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const radio = document.querySelector(`.theme-controller[value="${current}"]`);
+        if (radio) radio.checked = true;
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('theme-controller')) {
+          localStorage.setItem('theme', e.target.value);
+        }
+      });
+    </script>
+  </body>
+</html>
